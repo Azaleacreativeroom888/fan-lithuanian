@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gintaro Manga – manga lietuvių kalba</title>
+<style>
+  :root{
+    --linen:#f6ecd2;
+    --paper:#fffaf0;
+    --amber:#e8a317;
+    --amber-dark:#b9770e;
+    --green:#006a44;
+    --red:#c1272d;
+    --ink:#3b2a1a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:Georgia,"Times New Roman",serif;
+    background:var(--linen);
+    color:var(--ink);
+    line-height:1.8;
+  }
+  /* juosta (tradicinė juosta) pattern band */
+  .juosta{
+    height:22px;
+    background-color:var(--paper);
+    background-image:
+      linear-gradient(135deg,var(--red) 25%,transparent 25%),
+      linear-gradient(225deg,var(--red) 25%,transparent 25%),
+      linear-gradient(315deg,var(--green) 25%,transparent 25%),
+      linear-gradient(45deg,var(--green) 25%,transparent 25%);
+    background-size:22px 22px;
+    background-position:-11px 0,-11px 0,0 0,0 0;
+    border-top:3px solid var(--amber);
+    border-bottom:3px solid var(--amber);
+  }
+  header{
+    text-align:center;
+    padding:28px 16px 18px;
+    background:var(--paper);
+  }
+  .sun{width:64px;height:64px;margin-bottom:6px}
+  header h1{
+    font-size:2.3rem;
+    color:var(--green);
+    letter-spacing:.08em;
+  }
+  header p.sub{color:var(--amber-dark);font-style:italic}
+  nav{
+    background:var(--green);
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:4px 22px;
+    padding:10px 12px;
+  }
+  nav a{
+    color:#fff6dc;
+    text-decoration:none;
+    font-size:1.05rem;
+    padding:2px 6px;
+    border-bottom:2px solid transparent;
+  }
+  nav a:hover,nav a.current{border-bottom-color:var(--amber);color:#ffd36b}
+  main{max-width:880px;margin:0 auto;padding:30px 18px 40px}
+  .hero{
+    background:var(--paper);
+    border:3px double var(--amber-dark);
+    border-radius:6px;
+    padding:30px 24px;
+    text-align:center;
+    margin-bottom:34px;
+  }
+  .hero h2{color:var(--red);font-size:1.7rem;margin-bottom:10px}
+  .hero p{max-width:600px;margin:0 auto 8px}
+  .hero .jp{font-size:.85rem;color:#8a6d4b}
+  h3.section{
+    color:var(--green);
+    font-size:1.35rem;
+    border-left:8px solid var(--amber);
+    padding-left:12px;
+    margin:0 0 16px;
+  }
+  .cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:16px;
+    margin-bottom:34px;
+  }
+  .card{
+    background:var(--paper);
+    border-top:6px solid var(--red);
+    border-radius:4px;
+    padding:18px;
+    box-shadow:0 2px 0 rgba(185,119,14,.35);
+  }
+  .card:nth-child(2){border-top-color:var(--green)}
+  .card:nth-child(3){border-top-color:var(--amber)}
+  .card h4{font-size:1.1rem;margin-bottom:6px;color:var(--ink)}
+  .card p{font-size:.95rem;margin-bottom:8px}
+  .card a{color:var(--red);font-weight:bold;text-decoration:none}
+  .card a:hover{text-decoration:underline}
+  .about{
+    background:var(--paper);
+    border-radius:6px;
+    padding:22px;
+    margin-bottom:10px;
+    border:1px solid rgba(185,119,14,.4);
+  }
+  .about p+p{margin-top:8px}
+  footer{
+    text-align:center;
+    background:var(--green);
+    color:#fff6dc;
+    padding:16px 12px 20px;
+    font-size:.9rem;
+  }
+  footer span{color:#ffd36b}
+  @media (max-width:520px){
+    header h1{font-size:1.8rem}
+    .hero{padding:22px 14px}
+  }
+</style>
+</head>
+<body>
+
+<div class="juosta"></div>
+
+<header>
+  <svg class="sun" viewBox="0 0 100 100" aria-hidden="true">
+    <g stroke="#e8a317" stroke-width="5" stroke-linecap="round">
+      <line x1="50" y1="6" x2="50" y2="22"/><line x1="50" y1="78" x2="50" y2="94"/>
+      <line x1="6" y1="50" x2="22" y2="50"/><line x1="78" y1="50" x2="94" y2="50"/>
+      <line x1="19" y1="19" x2="30" y2="30"/><line x1="70" y1="70" x2="81" y2="81"/>
+      <line x1="81" y1="19" x2="70" y2="30"/><line x1="30" y1="70" x2="19" y2="81"/>
+    </g>
+    <circle cx="50" cy="50" r="16" fill="#e8a317"/>
+    <circle cx="50" cy="50" r="8" fill="#c1272d"/>
+  </svg>
+  <h1>Gintaro Manga</h1>
+  <p class="sub">Manga lietuvių kalba · ガンタロ・マンガ</p>
+</header>
+
+<nav>
+  <a href="index.html" class="current">Pradžia</a>
+  <a href="translation.html">Vertimai</a>
+  <a href="blog.html">Dienoraštis</a>
+  <a href="gallery.html">Galerija</a>
+  <a href="contact.html">Kontaktai</a>
+</nav>
+
+<main>
+  <section class="hero">
+    <h2>Sveiki atvykę!</h2>
+    <p>Čia skelbiu savo mangą ir iliustracijas lietuvių kalba. Tegul istorijos keliauja nuo Japonijos iki Baltijos jūros krantų.</p>
+    <p class="jp">日本からバルト海へ、マンガを届けるサイトです。</p>
+  </section>
+
+  <h3 class="section">Ką rasite čia</h3>
+  <section class="cards">
+    <article class="card">
+      <h4>Vertimai</h4>
+      <p>Mano vertimo žurnalas: ką išverčiau, ko išmokau ir kokių žodžių dar ieškau.</p>
+      <a href="translation.html">Skaityti →</a>
+    </article>
+    <article class="card">
+      <h4>Dienoraštis</h4>
+      <p>Trumpi kasdieniai įrašai: tik data ir mintys.</p>
+      <a href="blog.html">Skaityti →</a>
+    </article>
+    <article class="card">
+      <h4>Galerija</h4>
+      <p>Manga, iliustracijos ir straipsniai vienoje vietoje.</p>
+      <a href="gallery.html">Žiūrėti →</a>
+    </article>
+  </section>
+
+  <h3 class="section">Apie svetainę</h3>
+  <section class="about">
+    <p>Sveiki! Aš esu Azalea – mangų kūrėja iš Japonijos. Piešiu istorijas ir iliustracijas, o šioje svetainėje jas rodau lietuvių kalba.</p>
+    <p>Lietuvių kalbos tik mokausi, todėl vertimuose gali pasitaikyti klaidų. Būsiu dėkinga už pastabas per <a href="contact.html" style="color:var(--red)">kontaktų</a> puslapį.</p>
+  </section>
+</main>
+
+<div class="juosta"></div>
+<footer>
+  <p>© 2026 <span>Azalea Creative Room</span> · Visos teisės saugomos</p>
+</footer>
+
+</body>
+</html>
