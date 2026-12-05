@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vertimo pastabos – Gintaro Manga</title>
+<style>
+  :root{
+    --linen:#f6ecd2; --linen-dk:#ecdcb0; --paper:#fffaf0;
+    --amber:#e8a317; --amber-dark:#b9770e;
+    --green:#006a44; --red:#c1272d; --red-dk:#8f1d22;
+    --brown:#4a3320; --ink:#3b2a1a; --shadow:rgba(59,42,26,.18);
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Georgia,"Times New Roman",serif;background:var(--linen);color:var(--ink);line-height:1.8}
+
+  .juosta{
+    height:22px;background-color:var(--paper);
+    background-image:
+      linear-gradient(135deg,var(--red) 25%,transparent 25%),
+      linear-gradient(225deg,var(--red) 25%,transparent 25%),
+      linear-gradient(315deg,var(--green) 25%,transparent 25%),
+      linear-gradient(45deg,var(--green) 25%,transparent 25%);
+    background-size:22px 22px;background-position:-11px 0,-11px 0,0 0,0 0;
+    border-top:3px solid var(--amber);border-bottom:3px solid var(--amber);
+  }
+
+  /* NAV */
+  nav{
+    background:var(--green);display:flex;align-items:center;justify-content:space-between;
+    padding:0 2.5rem;height:64px;position:sticky;top:0;z-index:100;
+    border-bottom:4px solid var(--amber);box-shadow:0 4px 16px var(--shadow);
+  }
+  .nav-logo{color:#fff6dc;font-size:1.5rem;font-style:italic;letter-spacing:1px;text-decoration:none}
+  .nav-links{display:flex;gap:1.6rem}
+  .nav-links a{
+    color:#fff6dc;text-decoration:none;font-size:.98rem;font-weight:bold;padding:4px 0;
+    border-bottom:2px solid transparent;transition:border-color .25s,color .25s;
+  }
+  .nav-links a:hover,.nav-links a.active{border-color:var(--amber);color:#ffd36b}
+  .nav-hamburger{display:none;flex-direction:column;justify-content:center;gap:5px;background:none;border:none;cursor:pointer;padding:4px}
+  .nav-hamburger span{display:block;width:26px;height:3px;background:#fff6dc;border-radius:2px;transition:transform .3s,opacity .3s}
+  .nav-hamburger.open span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+  .nav-hamburger.open span:nth-child(2){opacity:0}
+  .nav-hamburger.open span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+  @media(max-width:640px){
+    nav{padding:0 1.2rem}
+    .nav-hamburger{display:flex}
+    .nav-links{
+      display:none;position:fixed;top:64px;left:0;right:0;background:var(--green);
+      flex-direction:column;gap:0;border-bottom:4px solid var(--amber);box-shadow:0 8px 24px var(--shadow);z-index:150;
+    }
+    .nav-links.open{display:flex}
+    .nav-links a{padding:1rem 1.5rem;border-bottom:1px solid rgba(255,255,255,.15)}
+    .nav-links a:last-child{border-bottom:none}
+  }
+
+  /* PAGE HEADER */
+  .page-header{background:var(--brown);color:#fff6dc;text-align:center;padding:2.8rem 2rem 2.4rem;position:relative;overflow:hidden}
+  .page-header::before{
+    content:'翻訳 訳 注 訳 翻訳 注 翻訳 訳 注';position:absolute;bottom:-8px;left:0;right:0;
+    font-size:5rem;opacity:.05;letter-spacing:10px;line-height:1;white-space:nowrap;overflow:hidden;
+  }
+  .page-header h1{font-size:2.3rem;color:var(--amber);position:relative;letter-spacing:.05em}
+  .page-header p{font-style:italic;opacity:.85;margin-top:.5rem;position:relative}
+
+  /* LAYOUT */
+  .layout{max-width:1060px;margin:3rem auto 5rem;padding:0 2rem;display:flex;gap:2.4rem;align-items:flex-start}
+  .main-col{flex:3;min-width:0}
+  .sidebar-col{flex:1;min-width:200px}
+
+  .sidebar-block{
+    background:var(--paper);border:2px solid var(--linen-dk);border-radius:4px;
+    box-shadow:4px 4px 0 var(--linen-dk);padding:1.4rem;position:sticky;top:84px;
+  }
+  .sidebar-block h3{
+    font-size:.85rem;letter-spacing:2px;text-transform:uppercase;color:var(--amber-dark);
+    margin-bottom:1rem;padding-bottom:.6rem;border-bottom:2px solid var(--linen-dk);
+  }
+  .sidebar-link{
+    display:flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--brown);
+    font-size:.92rem;font-weight:bold;padding:.65rem .5rem;border-bottom:1px dashed var(--linen-dk);
+    transition:background .2s,color .2s,padding-left .2s;
+  }
+  .sidebar-link:last-child{border-bottom:none}
+  .sidebar-link::before{content:'▶';font-size:.65rem;color:var(--red);flex-shrink:0}
+  .sidebar-link:hover{background:var(--linen-dk);color:var(--red);padding-left:.9rem}
+
+  .back-link{
+    display:inline-flex;align-items:center;gap:.4rem;color:var(--red);text-decoration:none;font-weight:bold;
+    font-size:.9rem;margin-bottom:2rem;padding:8px 0;border-bottom:2px solid transparent;transition:border-color .2s;
+  }
+  .back-link:hover{border-color:var(--red)}
+
+  /* NOTE CARD */
+  .note-card{
+    background:var(--paper);border:2px solid var(--linen-dk);border-radius:4px;
+    box-shadow:5px 5px 0 var(--linen-dk);margin-bottom:2.2rem;overflow:hidden;transition:box-shadow .2s,transform .2s;
+  }
+  .note-card:hover{box-shadow:7px 7px 0 var(--amber);transform:translate(-2px,-2px)}
+  .note-header{background:var(--brown);color:#fff6dc;padding:1rem 1.6rem;display:flex;align-items:flex-start;gap:1rem}
+  .note-number{
+    background:var(--amber);color:var(--brown);font-weight:bold;font-size:.85rem;border-radius:50%;
+    width:32px;height:32px;flex-shrink:0;display:flex;align-items:center;justify-content:center;
+  }
+  .note-jp{font-size:1.15rem;font-style:italic;line-height:1.5}
+  .note-jp small{display:block;font-size:.78rem;opacity:.65;font-style:normal;margin-top:3px;letter-spacing:.5px;text-transform:uppercase}
+  .note-lt{
+    background:var(--red);color:#fff6dc;padding:.9rem 1.6rem .9rem 4.2rem;font-size:1.05rem;font-style:italic;line-height:1.5;
+    border-top:2px solid var(--red-dk);border-bottom:2px solid var(--red-dk);position:relative;
+  }
+  .note-lt::before{content:'🇱🇹';position:absolute;left:1.4rem;top:50%;transform:translateY(-50%);font-size:1.2rem;font-style:normal}
+
+  .toggle-btn{
+    background:none;border:none;color:var(--brown);cursor:pointer;font-family:inherit;font-size:.82rem;font-weight:bold;
+    padding:.7rem 1.6rem;width:100%;text-align:left;border-top:1px solid var(--linen-dk);
+    display:flex;align-items:center;gap:.5rem;transition:background .15s;
+  }
+  .toggle-btn:hover{background:var(--linen-dk)}
+  .toggle-btn .arrow{font-size:.7rem;margin-left:auto}
+  .note-body{display:none;padding:1.4rem 1.6rem}
+  .note-body.open{display:block}
+  .breakdown-title{
+    font-size:.82rem;font-weight:bold;letter-spacing:1.5px;text-transform:uppercase;color:var(--amber-dark);
+    margin-bottom:1rem;padding-bottom:.4rem;border-bottom:1px solid var(--linen-dk);
+  }
+  .word-row{display:grid;grid-template-columns:180px 1fr;gap:.4rem 1.2rem;margin-bottom:.85rem;align-items:start}
+  .word-lt{font-weight:bold;color:var(--red);font-size:.98rem;line-height:1.4;padding-top:2px}
+  .word-desc{font-size:.9rem;line-height:1.7}
+  .word-desc .jp-ref{font-style:italic;opacity:.7;font-size:.83rem}
+  .word-desc .grammar{
+    display:inline-block;background:var(--linen-dk);color:var(--brown);border-radius:2px;font-size:.72rem;font-weight:bold;
+    padding:1px 7px;margin-left:4px;letter-spacing:.4px;text-transform:uppercase;vertical-align:middle;
+  }
+  .word-row+.word-row{border-top:1px dashed var(--linen-dk);padding-top:.85rem}
+
+  footer{background:var(--green);color:#fff6dc;text-align:center;padding:2rem 1rem;font-size:.88rem;border-top:4px solid var(--amber)}
+  .footer-logo{font-size:1.3rem;color:#ffd36b;font-style:italic;margin-bottom:.4rem}
+  .footer-links{display:flex;gap:1.2rem;justify-content:center;margin:.8rem 0;flex-wrap:wrap}
+  .footer-links a{color:#ffd36b;text-decoration:none}
+  .footer-links a:hover{text-decoration:underline}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .55s ease,transform .55s ease}
+  .revealed{opacity:1;transform:none}
+
+  @media(max-width:760px){
+    .layout{flex-direction:column}
+    .sidebar-col{width:100%}
+    .sidebar-block{position:static}
+    .word-row{grid-template-columns:1fr;gap:.2rem}
+    .note-header{flex-direction:column;gap:.5rem}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="index.html">☀ Gintaro Manga</a>
+  <button class="nav-hamburger" id="navHamburger" aria-label="Meniu"><span></span><span></span><span></span></button>
+  <div class="nav-links" id="navLinks">
+    <a href="index.html">Pradžia</a>
+    <a href="translation.html" class="active">Vertimai</a>
+    <a href="blog.html">Dienoraštis</a>
+    <a href="gallery.html">Galerija</a>
+    <a href="contact.html">Kontaktai</a>
+  </div>
+</nav>
+
+<div class="juosta"></div>
+<div class="page-header">
+  <h1>📜 Vertimo pastabos</h1>
+  <p>Japoniškas dialogas → vertimas į lietuvių kalbą + gramatinė analizė</p>
+</div>
+<div class="juosta"></div>
+
+<div class="layout">
+
+  <div class="main-col">
+
+    <a class="back-link" href="index.html">← Pradžia</a>
+
+    <!-- NOTE 0：小説翻訳 -->
+    <div class="note-card reveal">
+      <div class="note-header">
+        <div class="note-number">★</div>
+        <div class="note-jp">
+          「私の人生は、その瞬間から始まったような気がする。」
+          <small>小説翻訳 / Literatūrinis vertimas</small>
+        </div>
+      </div>
+      <div class="note-lt">„Man atrodo, kad mano gyvenimas prasidėjo tą akimirką.“</div>
+      <button class="toggle-btn open" onclick="toggleNote(this)">
+        <span>🔍 Žodžių ir gramatikos analizė</span><span class="arrow">▲</span>
+      </button>
+      <div class="note-body open">
+        <div class="breakdown-title">Žodžių analizė</div>
+        <div class="word-row">
+          <div class="word-lt">Man atrodo</div>
+          <div class="word-desc">
+            「私には〜のように思える」<br>
+            <em>man</em> = 私に（<em>aš</em> の与格）／ <em>atrodo</em> = 動詞 <em>atrodyti</em>（〜に見える・思える）の3人称。
+            <span class="grammar">naudininkas</span><br>
+            <span class="jp-ref">英語の "It seems to me" に近い。主語なしの言い方。</span>
+          </div>
+        </div>
+        <div class="word-row">
+          <div class="word-lt">kad</div>
+          <div class="word-desc">「〜ということ」英語の that。前に必ずコンマを置く。</div>
+        </div>
+        <div class="word-row">
+          <div class="word-lt">mano gyvenimas</div>
+          <div class="word-desc">
+            <em>mano</em> = 私の（形が変わらない所有詞）／ <em>gyvenimas</em> = 人生・生活<br>
+            <span class="jp-ref">イタリア語と違い、冠詞（la / il）は不要。</span>
+          </div>
+        </div>
+        <div class="word-row">
+          <div class="word-lt">prasidėjo</div>
+          <div class="word-desc">
+            <em>prasidėti</em>（始まる）の過去形・3人称。
+            <span class="grammar">būtasis kartinis laikas</span><br>
+            <span class="jp-ref">イタリア語の接続法のような特別な形は不要で、普通の直説法でOK。</span>
+          </div>
+        </div>
+        <div class="word-row">
+          <div class="word-lt">tą akimirką</div>
+          <div class="word-desc">
+            <em>tą</em> = その（<em>tas</em> の対格）／ <em>akimirką</em> = 瞬間（<em>akimirka</em> の対格）。
+            <span class="grammar">galininkas</span><br>
+            <span class="jp-ref">「その瞬間に」は前置詞を使わず、対格だけで表せる。</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- NOTE 1 -->
+    <div class="note-card reveal">
+      <div class="note-header">
+        <div class="note-number">1</div>
+        <div class="note-jp">
+          「よし！河童を捕まえて一攫千金目指すぞ！」
+          <small>Originalus tekstas / Japonų dialogas</small>
+        </div>
+      </div>
+      <div class="note-lt">„Gerai! Pagausiu kapą ir vienu ypu pralobsiu!“</div>
+      <button class="toggle-btn open" onclick="toggleNote(this)">
+        <span>🔍 Žodžių ir gramatikos analizė</span><span class="arrow">▲</span>
+      </button>
+      <div class="note-body open">
+        <div class="breakdown-title">Žodžių analizė</div>
+        <div class="word-row">
+          <div class="word-lt">Gerai!</div>
+          <div class="word-desc">
+            「よし！」に近い掛け声。<br>
+            <span class="jp-ref">英語の "Alright!" や "Okay!" に相当。</span>
+          </div>
+        </div>
+        <div class="word-row">
+          <div class="word-lt">Pagausiu</div>
+          <div class="word-desc">
+            「捕まえるぞ」<br>
+            動詞 <em>pagauti</em>（捕まえる）の未来形・1人称単数。
+            <span class="grammar">būsimasis laikas</span><br>
+            <span class="jp-ref">主語 <em>aš</em> は動詞の語尾でわかるので省略するのが自然。</span>
+          </div>
+        </div>
+        <div class="word-row">
+          <div class="word-lt">kapą</div>
+          <div class="word-desc">
+            「河童を」<br>
+            日本の妖怪 <em>kapa</em>。ここでは目的語なので対格 <em>kapą</em> になる。
+            <span class="grammar">galininkas</span><br>
+            <span class="jp-ref">必要なら注記で「japonų mitinė būtybė（日本の伝説の生き物）」と補足できる。</span>
+          </div>
+        </div>
+        <div class="word-row">
+          <div class="word-lt">vienu ypu</div>
+          <div class="word-desc">
+            「一気に」「一度に」<br>
+            自然なリトアニア語の慣用句。<em>vienas</em>（1つ）の造格＋古い名詞 <em>ypas</em>。
+            <span class="grammar">įnagininkas</span>
+          </div>
+        </div>
+        <div class="word-row">
+          <div class="word-lt">pralobsiu</div>
+          <div class="word-desc">
+            「金持ちになるぞ」<br>
+            <em>pralobti</em>（大金持ちになる）の未来形・1人称単数。
+            <span class="grammar">būsimasis laikas</span><br>
+            <span class="jp-ref">「一攫千金」のニュアンスを <em>vienu ypu</em> と <em>pralobti</em> で出した。</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- NOTE 2 -->
+    <div class="note-card reveal">
+      <div class="note-header">
+        <div class="note-number">2</div>
+        <div class="note-jp">
+          「借金作ってなにしてるの？」
+          <small>Originalus tekstas / Japonų dialogas</small>
+        </div>
+      </div>
+      <div class="note-lt">„Prisidarei skolų, ką tu veiki?“</div>
+      <button class="toggle-btn open" onclick="toggleNote(this)">
+        <span>🔍 Žodžių ir gramatikos analizė</span><span class="arrow">▲</span>
+      </button>
+      <div class="note-body open">
+        <div class="breakdown-title">Žodžių analizė</div>
+        <div class="word-row">
+          <div class="word-lt">Prisidarei</div>
+          <div class="word-desc">
+            「（自分で）作ってしまった」<br>
+            <em>prisidaryti</em> の過去形・2人称単数。<em>-si-</em> が入る再帰動詞で「自分で招く」感じが出る。
+            <span class="grammar">būtasis kartinis laikas</span>
+          </div>
+        </div>
+        <div class="word-row">
+          <div class="word-lt">skolų</div>
+          <div class="word-desc">
+            「借金（を）」<br>
+            <em>skola</em>（借金）の複数属格。<em>prisidaryti</em> の後ろは「いくらかの量」を表す属格が来る。
+            <span class="grammar">kilmininkas</span>
+          </div>
+        </div>
+        <div class="word-row">
+          <div class="word-lt">ką</div>
+          <div class="word-desc">
+            「何を」<br>
+            疑問詞 <em>kas</em>（何）の対格。
+            <span class="grammar">galininkas</span>
+          </div>
+        </div>
+        <div class="word-row">
+          <div class="word-lt">tu veiki</div>
+          <div class="word-desc">
+            「〜しているの」<br>
+            <em>veikti</em>（する・やる）の現在形・2人称単数。口語でよく使う。
+            <span class="grammar">esamasis laikas</span><br>
+            <span class="jp-ref">リトアニア語には「〜している」専用の進行形がなく、現在形で表す。</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- NOTE 3 -->
+    <div class="note-card reveal">
+      <div class="note-header">
+        <div class="note-number">3</div>
+        <div class="note-jp">
+          「あんたなんか人間じゃない」
+          <small>Originalus tekstas / Japonų dialogas</small>
+        </div>
+      </div>
+      <div class="note-lt">„Tu net nesi žmogus.“</div>
+      <button class="toggle-btn open" onclick="toggleNote(this)">
+        <span>🔍 Žodžių ir gramatikos analizė</span><span class="arrow">▲</span>
+      </button>
+      <div class="note-body open">
+        <div class="breakdown-title">Žodžių analizė</div>
+        <div class="word-row">
+          <div class="word-lt">Tu</div>
+          <div class="word-desc">
+            「あんた」<br>
+            親しい相手や目下に使う「きみ・おまえ」。丁寧な「あなた」は <em>jūs</em>。
+          </div>
+        </div>
+        <div class="word-row">
+          <div class="word-lt">net</div>
+          <div class="word-desc">
+            「〜さえ（も）」「〜ですら」
+            <span class="grammar">dalelytė</span><br>
+            <span class="jp-ref">否定と一緒に使って「〜ですらない」と強調する。</span>
+          </div>
+        </div>
+        <div class="word-row">
+          <div class="word-lt">nesi</div>
+          <div class="word-desc">
+            「〜ではない」<br>
+            <em>būti</em>（〜である）の2人称単数 <em>esi</em> に否定の <em>ne-</em> をくっつけた形。
+            <span class="grammar">neiginys</span>
+          </div>
+        </div>
+        <div class="word-row">
+          <div class="word-lt">žmogus</div>
+          <div class="word-desc">
+            「人間」<br>
+            <em>būti</em> の後ろなので主格のまま。否定しても格は変わらない。
+            <span class="grammar">vardininkas</span>
+          </div>
+        </div>
+        <div class="word-row">
+          <div class="word-lt">⚠️ Tu を残した理由</div>
+          <div class="word-desc">
+            リトアニア語も主語を省けるが、「あんたなんか」の突き放す感じを出すために <em>tu</em> を残した。<br>
+            <span class="jp-ref">イタリア語版は逆に主語を省いた。言語ごとに「強さ」の出し方が違う。</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 追加ノートはここにコピペで増やす -->
+
+  </div><!-- /main-col -->
+
+  <aside class="sidebar-col">
+    <div class="sidebar-block">
+      <h3>📂 メニュー</h3>
+      <a class="sidebar-link" href="grammar.html">文法ノート</a>
+      <a class="sidebar-link" href="novel.html">小説翻訳</a>
+      <a class="sidebar-link" href="studyblog.html">勉強のひとことブログ</a>
+      <a class="sidebar-link" href="dictionary.html">辞書</a>
+    </div>
+  </aside>
+
+</div><!-- /layout -->
+
+<div class="juosta"></div>
+<footer>
+  <div class="footer-logo">☀ Gintaro Manga</div>
+  <div class="footer-links">
+    <a href="index.html">Pradžia</a>
+    <a href="translation.html">Vertimai</a>
+    <a href="blog.html">Dienoraštis</a>
+    <a href="gallery.html">Galerija</a>
+    <a href="contact.html">Kontaktai</a>
+  </div>
+  <p style="opacity:.7;font-size:.82rem;">© 2026 Azalea Creative Room · Visos teisės saugomos</p>
+</footer>
+
+<script>
+  function toggleNote(btn){
+    const body = btn.nextElementSibling;
+    body.classList.toggle('open');
+    btn.classList.toggle('open');
+    btn.querySelector('.arrow').textContent = body.classList.contains('open') ? '▲' : '▼';
+  }
+  const hbBtn = document.getElementById('navHamburger');
+  const hbLinks = document.getElementById('navLinks');
+  hbBtn.addEventListener('click', () => {
+    hbBtn.classList.toggle('open');
+    hbLinks.classList.toggle('open');
+  });
+  hbLinks.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      hbBtn.classList.remove('open');
+      hbLinks.classList.remove('open');
+    });
+  });
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('revealed'); });
+  }, { threshold: .1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
